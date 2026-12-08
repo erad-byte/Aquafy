@@ -1,0 +1,179 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+body{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #12204d;
+}
+
+.panel_Principal{
+    display: flex;
+    width: 960%;
+    max-width: 92%;
+    min-height: 530px;
+    background-color: white;
+    border-radius: 22px;
+    overflow: hidden;
+}
+
+.container_formulario{
+    flex: 0.85;
+    padding: 40px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+}
+
+.container_formulario h1{
+    color: #12204d;
+    font-size: 26px;
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.container_formulario form{
+    width: 100%;
+    max-width: 300px;
+}
+
+.nombre, .correo, .password{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+.nombre label, .correo label, .password label{
+    font-size: 12px;
+    font-weight: bold;
+    color: #12204d;
+    margin-bottom: 6px;
+}
+
+.nombre input, .correo input, .password input{
+    width: 100%;
+    padding: 10px 16px;
+    border: 1.5px solid #12204d;
+    border-radius: 25px;
+    font-size: 13px;
+    color: #1e293b;
+}
+
+.login{
+    margin-top: 22px;
+}
+
+.login button {
+    width: 100%;
+    padding: 12px;
+    background-color: #12204d;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.panel_derecho {
+    flex: 1.15;
+    background-image: url('img/Onda_Back.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 45px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.panel_derecho .regitrarse {
+    margin-top: 1px;
+}
+
+.regitrarse button {
+    padding: 12px 24px;
+    background-color: #12204d;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+/* ----------------------------------------------------Aqui comienza el registro---------------------------------------------------------- */
+
+.panel_registro{
+    display: flex;
+    width: 100%;
+    max-width: 30%;
+    min-height: 200px;
+    background-color: white;
+    border-radius: 22px;
+    overflow: hidden;
+}
+
+.container_registro{
+    position: relative;
+    flex: 1;
+    padding: 40px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+}
+
+.container_registro h1{
+    color: #12204d;
+    font-size: 26px;
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.confirm_password{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+.confirm_password label{
+    font-size: 12px;
+    font-weight: bold;
+    color: #12204d;
+    margin-bottom: 6px;
+}
+
+.confirm_password input{
+    width: 100%;
+    padding: 10px 16px;
+    border: 1.5px solid #12204d;
+    border-radius: 25px;
+    font-size: 13px;
+    color: #12204d;
+}
+
+.btn-regresar {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #12204d;
+    text-decoration: none;
+}
+
