@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aquafy | Mi biblioteca</title>
+    <link rel="stylesheet" href="Inicio.css">
+</head>
+
+<body>
+    <div class="contenedor">
+
+        <aside class="barra_lateral">
+            <h1 class="logo">♫ Aquafy</h1>
+
+            <nav>
+                <a href="Inicio.html">⌂ Inicio</a>
+                <a href="buscar.html">⌕ Buscar canciones</a>
+                <a href="agregar.html">＋ Agregar canciones</a>
+                <a href="perfil.html">♙ Mi perfil</a>
+            </nav>
+
+            <div class="playlists">
+                <h3>Tu música</h3>
+                <a href="biblioteca.html" class="activo">▤ Mi biblioteca</a>
+                <a href="#">♥ Canciones favoritas</a>
+            </div>
+
+            <div class="cerrar_sesion">
+                <a href="index.html">Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <main class="contenido biblioteca">
+
+            <header class="encabezado">
+                <div>
+                    <h2>Mi biblioteca</h2>
+                    <p>Tu música reunida en un solo lugar.</p>
+                </div>
+
+                <a href="perfil.html" class="usuario">♙ Mi perfil</a>
+            </header>
+
+            <section class="biblioteca-portada">
+                <div class="biblioteca-icono">♫</div>
+
+                <div class="biblioteca-info">
+                    <span class="biblioteca-etiqueta">TU COLECCIÓN</span>
+                    <h1>Mi biblioteca</h1>
+                    <p>Organiza y disfruta las canciones que te gustan.</p>
+                    <span class="biblioteca-cantidad">12 canciones · 4 artistas</span>
+                </div>
+
+                <button class="boton-reproducir" type="button" aria-label="Reproducir biblioteca">
+                    ▶
+                </button>
+            </section>
+
+            <section class="seccion">
+                <div class="biblioteca-acciones">
+                    <h2>Tu música</h2>
+
+                    <div class="biblioteca-filtros">
+                        <button class="filtro activo" type="button">Todo</button>
+                        <button class="filtro" type="button">Canciones</button>
+                        <button class="filtro" type="button">Artistas</button>
+                        <button class="filtro" type="button">Álbumes</button>
+                    </div>
+                </div>
+
+                <div class="tabla-canciones">
+                    <div class="fila-cancion fila-encabezado">
+                        <span>#</span>
+                        <span>Título</span>
+                        <span>Álbum</span>
+                        <span>Duración</span>
+                        <span></span>
+                    </div>
+
+                    <div class="fila-cancion">
+                        
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="reproductor">
+        <div class="cancion">
+            <div class="mini_portada">♫</div>
+            <div>
+                <h4>Selecciona una canción</h4>
+                <p>Aquafy</p>
+            </div>
+        </div>
+
+        <div class="controles">
+            <div class="botones">
+                <button type="button" aria-label="Anterior">⏮</button>
+                <button type="button" class="reproducir" aria-label="Reproducir">▶</button>
+                <button type="button" aria-label="Siguiente">⏭</button>
+            </div>
+
+            <div class="barra_tiempo">
+                <span>0:00</span>
+                <div class="progreso"></div>
+                <span>0:00</span>
+            </div>
+        </div>
+
+        <div class="volumen">
+            <span>🔊</span>
+            <div class="barra_volumen"></div>
+        </div>
+    </footer>
+</body>
+</html>

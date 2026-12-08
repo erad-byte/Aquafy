@@ -475,3 +475,241 @@ body {
     }
 
 }
+
+/* =========================
+   MI BIBLIOTECA
+========================= */
+
+.biblioteca {
+    padding-bottom: 120px; /* Espacio para que el reproductor no tape el contenido */
+}
+
+/* Portada de la biblioteca */
+
+.biblioteca-portada {
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 30px;
+    margin-bottom: 35px;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #182c63, #315c8d, #4a7794);
+}
+
+.biblioteca-icono {
+    width: 155px;
+    height: 155px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #7698c9, #192d61);
+    box-shadow: 0 8px 24px #080d1c66;
+    font-size: 70px;
+}
+
+.biblioteca-info {
+    flex: 1;
+}
+
+.biblioteca-etiqueta {
+    color: #d3def7;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.biblioteca-info h1 {
+    margin: 8px 0;
+    font-size: 36px;
+}
+
+.biblioteca-info p,
+.biblioteca-cantidad {
+    color: #d3def7;
+}
+
+.biblioteca-cantidad {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 13px;
+}
+
+.boton-reproducir {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: white;
+    color: #12204d;
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.boton-reproducir:hover {
+    transform: scale(1.08);
+    background-color: #e5ebff;
+}
+
+/* Filtros */
+
+.biblioteca-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.biblioteca-acciones h2 {
+    margin: 0;
+}
+
+.biblioteca-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filtro {
+    padding: 9px 16px;
+    border: 1px solid #454555;
+    border-radius: 20px;
+    background: transparent;
+    color: #c5c9d8;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.filtro:hover,
+.filtro.activo {
+    border-color: #273969;
+    background-color: #273969;
+    color: white;
+}
+
+/* Lista de canciones */
+
+.tabla-canciones {
+    width: 100%;
+}
+
+.fila-cancion {
+    min-height: 70px;
+    display: grid;
+    grid-template-columns: 35px minmax(180px, 2fr) minmax(120px, 1.5fr) 75px 35px;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: #aab4d1;
+    font-size: 13px;
+}
+
+.fila-cancion:not(.fila-encabezado):hover {
+    background-color: #151522;
+}
+
+.fila-encabezado {
+    min-height: 42px;
+    border-bottom: 1px solid #292939;
+    border-radius: 0;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+/* Ajuste para los elementos de una canción cuando los agregues al HTML */
+
+.titulo-cancion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+}
+
+.titulo-cancion .mini_portada {
+    flex-shrink: 0;
+}
+
+.titulo-cancion h3 {
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.titulo-cancion p {
+    color: #aab4d1;
+    font-size: 12px;
+}
+
+.mas-opciones {
+    border: none;
+    background: transparent;
+    color: #c5c9d8;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Adaptación para pantallas pequeñas */
+
+@media (max-width: 700px) {
+    .biblioteca-portada {
+        min-height: 180px;
+        gap: 16px;
+        padding: 20px;
+    }
+
+    .biblioteca-icono {
+        width: 110px;
+        height: 110px;
+        font-size: 50px;
+    }
+
+    .biblioteca-info h1 {
+        font-size: 25px;
+    }
+
+    .boton-reproducir {
+        width: 44px;
+        height: 44px;
+    }
+
+    .fila-cancion {
+        grid-template-columns: 25px minmax(140px, 1fr) 55px 25px;
+        gap: 8px;
+        padding: 10px 5px;
+    }
+
+    .fila-cancion > :nth-child(3),
+    .fila-encabezado > :nth-child(3) {
+        display: none;
+    }
+}
+
+@media (max-width: 450px) {
+    .biblioteca-portada {
+        flex-wrap: wrap;
+    }
+
+    .biblioteca-icono {
+        width: 85px;
+        height: 85px;
+    }
+
+    .biblioteca-info h1 {
+        font-size: 22px;
+    }
+
+    .boton-reproducir {
+        margin-left: auto;
+    }
+
+    .fila-cancion {
+        grid-template-columns: 20px minmax(120px, 1fr) 45px 20px;
+        font-size: 11px;
+    }
+}
