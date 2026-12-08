@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aquafy | Canciones favoritas</title>
+    <link rel="stylesheet" href="Inicio.css">
+</head>
+
+<body>
+    <div class="contenedor">
+
+        <aside class="barra_lateral">
+            <h1 class="logo">♫ Aquafy</h1>
+
+            <nav aria-label="Menú principal">
+                <a href="Inicio.html">⌂ Inicio</a>
+                <a href="buscar.html">⌕ Buscar canciones</a>
+                <a href="agregar.html">＋ Agregar canciones</a>
+                <a href="perfil.html">♙ Mi perfil</a>
+            </nav>
+
+            <div class="playlists">
+                <h3>Tu música</h3>
+                <a href="biblioteca.html">▤ Mi biblioteca</a>
+                <a href="favoritos.html" class="activo">♥ Canciones favoritas</a>
+            </div>
+
+            <div class="cerrar_sesion">
+                <a href="index.html">Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <main class="contenido biblioteca">
+
+            <header class="encabezado">
+                <div>
+                    <h2>Canciones favoritas</h2>
+                    <p>Las canciones que más te gustan, siempre a la mano.</p>
+                </div>
+
+                <a href="perfil.html" class="usuario">♙ Mi perfil</a>
+            </header>
+
+            <section class="biblioteca-portada favoritos-portada" aria-label="Resumen de favoritas">
+                <div class="biblioteca-icono favoritos-icono" aria-hidden="true">♥</div>
+
+                <div class="biblioteca-info">
+                    <span class="biblioteca-etiqueta">PLAYLIST</span>
+                    <h1>Canciones favoritas</h1>
+                    <p>Tu selección personal, solo para ti.</p>
+                    <span class="biblioteca-cantidad" id="resumen-favoritas">5 canciones · 4 artistas</span>
+                </div>
+
+                <button class="boton-reproducir" type="button" aria-label="Reproducir canciones favoritas">
+                    ▶
+                </button>
+            </section>
+
+            <section class="seccion" aria-labelledby="titulo-lista-favoritas">
+                <div class="biblioteca-acciones">
+                    <h2 id="titulo-lista-favoritas">Tus favoritas</h2>
+
+                    <div class="biblioteca-filtros">
+                        <label for="orden-favoritas" class="solo_lectores">Ordenar canciones</label>
+                        <select id="orden-favoritas" class="orden_favoritas">
+                            <option value="reciente">Agregadas recientemente</option>
+                            <option value="titulo">Título (A-Z)</option>
+                            <option value="artista">Artista (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="tabla-canciones">
+                    <div class="fila-cancion fila-encabezado" aria-hidden="true">
+                        <span>#</span>
+                        <span>Título</span>
+                        <span>Álbum</span>
+                        <span>Duración</span>
+                        <span></span>
+                    </div>
+
+                    <ol class="lista_favoritas" id="lista-favoritas">
+
+                        <li class="fila-cancion" data-id="1">
+                            <span>1</span>
+                            <div class="titulo-cancion">
+                                <div class="mini_portada portada2" aria-hidden="true">♫</div>
+                                <div>
+                                    <h3>Olas de medianoche</h3>
+                                    <p>Marea Azul</p>
+                                </div>
+                            </div>
+                            <span>Rumbo al mar</span>
+                            <span>3:42</span>
+                            <button class="boton_favorito activo" type="button"
+                                aria-label="Quitar Olas de medianoche de favoritas" title="Quitar de favoritas">♥</button>
+                        </li>
+
+                        <li class="fila-cancion" data-id="2">
+                            <span>2</span>
+                            <div class="titulo-cancion">
+                                <div class="mini_portada portada4" aria-hidden="true">♪</div>
+                                <div>
+                                    <h3>Corriente</h3>
+                                    <p>Luna Líquida</p>
+                                </div>
+                            </div>
+                            <span>Aguas claras</span>
+                            <span>4:05</span>
+                            <button class="boton_favorito activo" type="button"
+                                aria-label="Quitar Corriente de favoritas" title="Quitar de favoritas">♥</button>
+                        </li>
+
+                        <li class="fila-cancion" data-id="3">
+                            <span>3</span>
+                            <div class="titulo-cancion">
+                                <div class="mini_portada portada5" aria-hidden="true">♬</div>
+                                <div>
+                                    <h3>Atardecer en la bahía</h3>
+                                    <p>Costa Norte</p>
+                                </div>
+                            </div>
+                            <span>Horizontes</span>
+                            <span>2:58</span>
+                            <button class="boton_favorito activo" type="button"
+                                aria-label="Quitar Atardecer en la bahía de favoritas" title="Quitar de favoritas">♥</button>
+                        </li>
+
+                        <li class="fila-cancion" data-id="4">
+                            <span>4</span>
+                            <div class="titulo-cancion">
+                                <div class="mini_portada portada8" aria-hidden="true">♫</div>
+                                <div>
+                                    <h3>Eco de cristal</h3>
+                                    <p>Marea Azul</p>
+                                </div>
+                            </div>
+                            <span>Rumbo al mar</span>
+                            <span>3:21</span>
+                            <button class="boton_favorito activo" type="button"
+                                aria-label="Quitar Eco de cristal de favoritas" title="Quitar de favoritas">♥</button>
+                        </li>
+
+                        <li class="fila-cancion" data-id="5">
+                            <span>5</span>
+                            <div class="titulo-cancion">
+                                <div class="mini_portada portada7" aria-hidden="true">♪</div>
+                                <div>
+                                    <h3>Marejada</h3>
+                                    <p>Delta 9</p>
+                                </div>
+                            </div>
+                            <span>Mareas vivas</span>
+                            <span>5:10</span>
+                            <button class="boton_favorito activo" type="button"
+                                aria-label="Quitar Marejada de favoritas" title="Quitar de favoritas">♥</button>
+                        </li>
+
+                    </ol>
+
+                    <!-- Se mostrará con JS cuando no queden canciones favoritas -->
+                    <p class="estado_vacio" id="favoritas-vacio" hidden>
+                        Aún no tienes canciones favoritas. Pulsa ♥ en cualquier canción para agregarla aquí.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="reproductor">
+        <div class="cancion">
+            <div class="mini_portada">♫</div>
+            <div>
+                <h4>Selecciona una canción</h4>
+                <p>Aquafy</p>
+            </div>
+        </div>
+
+        <div class="controles">
+            <div class="botones">
+                <button type="button" aria-label="Anterior">⏮</button>
+                <button type="button" class="reproducir" aria-label="Reproducir">▶</button>
+                <button type="button" aria-label="Siguiente">⏭</button>
+            </div>
+
+            <div class="barra_tiempo">
+                <span>0:00</span>
+                <div class="progreso"></div>
+                <span>0:00</span>
+            </div>
+        </div>
+
+        <div class="volumen">
+            <span>🔊</span>
+            <div class="barra_volumen"></div>
+        </div>
+    </footer>
+</body>
+</html>
