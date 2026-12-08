@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aquafy | Editar perfil</title>
+    <link rel="stylesheet" href="Inicio.css">
+</head>
+
+<body>
+    <div class="contenedor">
+
+        <aside class="barra_lateral">
+            <h1 class="logo">♫ Aquafy</h1>
+
+            <nav aria-label="Menú principal">
+                <a href="Inicio.html">⌂ Inicio</a>
+                <a href="buscar.html">⌕ Buscar canciones</a>
+                <a href="agregar.html">＋ Agregar canciones</a>
+                <a href="perfil.html" class="activo">♙ Mi perfil</a>
+            </nav>
+
+            <div class="playlists">
+                <h3>Tu música</h3>
+                <a href="biblioteca.html">▤ Mi biblioteca</a>
+                <a href="favoritos.html">♥ Canciones favoritas</a>
+            </div>
+
+            <div class="cerrar_sesion">
+                <a href="index.html">Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <main class="contenido con_reproductor">
+
+            <header class="encabezado">
+                <div>
+                    <h2>Editar perfil</h2>
+                    <p>Actualiza tu información personal.</p>
+                </div>
+
+                <a href="perfil.html" class="usuario">← Volver a mi perfil</a>
+            </header>
+
+            <section class="seccion">
+
+                <div class="formulario_musica formulario_perfil">
+
+                    <h2>Tus datos</h2>
+
+                    <form id="form-editar-perfil" action="#" method="post">
+
+                        <fieldset>
+                            <legend>Foto de perfil</legend>
+
+                            <div class="foto_edicion">
+                                <div class="foto_usuario" aria-hidden="true">♙</div>
+
+                                <div class="foto_edicion_campos">
+                                    <label for="foto">Cambiar foto:</label>
+                                    <input type="file" id="foto" name="foto" accept="image/*">
+                                    <small class="ayuda">Formatos de imagen, máximo 2 MB.</small>
+                                    <small class="mensaje_error" id="error-foto" role="alert"></small>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Información personal</legend>
+
+                            <label for="nombre">Nombre completo:</label>
+                            <input type="text" id="nombre" name="nombre" value="Usuario"
+                                required minlength="3" maxlength="50" autocomplete="name"
+                                aria-describedby="error-nombre">
+                            <small class="mensaje_error" id="error-nombre" role="alert"></small>
+
+                            <label for="usuario">Nombre de usuario:</label>
+                            <input type="text" id="usuario" name="usuario" value="usuario123"
+                                required pattern="[A-Za-z0-9_]{3,20}" maxlength="20"
+                                title="De 3 a 20 caracteres: letras, números o guion bajo."
+                                autocomplete="username" aria-describedby="ayuda-usuario error-usuario">
+                            <small class="ayuda" id="ayuda-usuario">De 3 a 20 caracteres: letras, números o guion bajo.</small>
+                            <small class="mensaje_error" id="error-usuario" role="alert"></small>
+
+                            <label for="correo">Correo electrónico:</label>
+                            <input type="email" id="correo" name="correo" value="usuario@correo.com"
+                                required autocomplete="email" aria-describedby="error-correo">
+                            <small class="mensaje_error" id="error-correo" role="alert"></small>
+
+                            <label for="genero">Género musical favorito:</label>
+                            <select id="genero" name="genero">
+                                <option value="">Selecciona un género</option>
+                                <option>Pop</option>
+                                <option>Rock</option>
+                                <option>Electrónica</option>
+                                <option>Reguetón</option>
+                                <option>Indie</option>
+                                <option>Otro</option>
+                            </select>
+
+                            <label for="bio">Biografía:</label>
+                            <textarea id="bio" name="bio" rows="3" maxlength="160"
+                                placeholder="Cuéntanos qué música te mueve..."
+                                aria-describedby="contador-bio"></textarea>
+                            <small class="ayuda" id="contador-bio">0 / 160 caracteres</small>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Cambiar contraseña (opcional)</legend>
+
+                            <label for="password_nueva">Nueva contraseña:</label>
+                            <input type="password" id="password_nueva" name="password_nueva"
+                                minlength="8" autocomplete="new-password"
+                                aria-describedby="ayuda-password error-password">
+                            <small class="ayuda" id="ayuda-password">Mínimo 8 caracteres. Déjala vacía si no quieres cambiarla.</small>
+                            <small class="mensaje_error" id="error-password" role="alert"></small>
+
+                            <label for="password_confirmar">Confirmar nueva contraseña:</label>
+                            <input type="password" id="password_confirmar" name="password_confirmar"
+                                minlength="8" autocomplete="new-password"
+                                aria-describedby="error-confirmar">
+                            <small class="mensaje_error" id="error-confirmar" role="alert"></small>
+                        </fieldset>
+
+                        <p class="mensaje_exito" id="mensaje-exito" role="status" hidden>
+                            ✔ Tus cambios se guardaron correctamente.
+                        </p>
+
+                        <div class="acciones_formulario">
+                            <button type="submit">Guardar cambios</button>
+                            <a href="perfil.html" class="boton_secundario">Cancelar</a>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="reproductor">
+        <div class="cancion">
+            <div class="mini_portada">♫</div>
+            <div>
+                <h4>Selecciona una canción</h4>
+                <p>Aquafy</p>
+            </div>
+        </div>
+
+        <div class="controles">
+            <div class="botones">
+                <button type="button" aria-label="Anterior">⏮</button>
+                <button type="button" class="reproducir" aria-label="Reproducir">▶</button>
+                <button type="button" aria-label="Siguiente">⏭</button>
+            </div>
+
+            <div class="barra_tiempo">
+                <span>0:00</span>
+                <div class="progreso"></div>
+                <span>0:00</span>
+            </div>
+        </div>
+
+        <div class="volumen">
+            <span>🔊</span>
+            <div class="barra_volumen"></div>
+        </div>
+    </footer>
+</body>
+</html>
