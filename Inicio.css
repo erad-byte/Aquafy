@@ -731,6 +731,9 @@ body {
 }
 
 /* Los degradados de portada también se aplican a la miniatura */
+.mini_portada.portada1 { background: linear-gradient(135deg, #12204d, #5367a5); }
+.mini_portada.portada3 { background: linear-gradient(135deg, #292929, #a33c3c); }
+.mini_portada.portada6 { background: linear-gradient(135deg, #315c8d, #75b9c9); }
 .mini_portada.portada2 { background: linear-gradient(135deg, #762c9b, #e46ba8); }
 .mini_portada.portada4 { background: linear-gradient(135deg, #087e8b, #24c6dc); }
 .mini_portada.portada5 { background: linear-gradient(135deg, #ed8b36, #9c3765); }
@@ -934,4 +937,163 @@ body {
     .formulario_perfil fieldset {
         padding: 15px;
     }
+}
+
+
+/* =========================
+   FUNCIONALIDAD (JS)
+========================= */
+
+/* Filas de favoritas */
+
+.lista_favoritas .fila-cancion {
+    cursor: pointer;
+    transition: opacity 0.25s, transform 0.25s, background-color 0.2s;
+}
+
+.lista_favoritas .fila-cancion:focus-visible {
+    outline: 2px solid #5367a5;
+}
+
+.fila-cancion.saliendo {
+    opacity: 0;
+    transform: translateX(-20px);
+}
+
+.fila-cancion.reproduciendo .titulo-cancion h3 {
+    color: #7fb2ff;
+}
+
+.fila-cancion.recien_agregada {
+    animation: resaltar 1.5s ease-out;
+}
+
+@keyframes resaltar {
+    from { background-color: #273969; }
+    to   { background-color: transparent; }
+}
+
+button.boton_secundario {
+    background: transparent;
+    cursor: pointer;
+}
+
+.boton_pequeno {
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 6px 14px;
+    font-size: 12px;
+}
+
+.estado_error {
+    color: #ff8a8a;
+}
+
+.estado_error button {
+    margin-top: 14px;
+}
+
+/* Barra de progreso del reproductor */
+
+.progreso {
+    position: relative;
+    overflow: hidden;
+}
+
+.progreso_relleno {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    background-color: #7fb2ff;
+    border-radius: 10px;
+    transition: width 1s linear;
+}
+
+/* Mensajes emergentes */
+
+.toasts {
+    position: fixed;
+    right: 25px;
+    bottom: 110px;
+    z-index: 20;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 380px;
+    padding: 14px 18px;
+    border: 1px solid #454555;
+    border-radius: 10px;
+    background-color: #22223a;
+    font-size: 14px;
+    box-shadow: 0 6px 20px #00000066;
+}
+
+.toast_error {
+    border-color: #ff8a8a;
+}
+
+.toast_boton {
+    flex-shrink: 0;
+    border: none;
+    background: none;
+    color: #7fb2ff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.toast_boton:hover {
+    text-decoration: underline;
+}
+
+/* Formulario de perfil */
+
+.alerta_error {
+    margin-bottom: 18px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background-color: #4a1c24;
+    color: #ffb3b3;
+    font-size: 14px;
+}
+
+.formulario_musica button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.foto_usuario {
+    overflow: hidden;
+}
+
+.foto_usuario img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.formulario_perfil .ayuda.limite {
+    color: #ffb36b;
+}
+
+.perfil_usuario .alerta_error {
+    margin-bottom: 15px;
+}
+
+@media (max-width: 600px) {
+    .toasts {
+        right: 12px;
+        left: 12px;
+    }
+
+    .toast {
+        max-width: none;
+    }
+}
+
+/* Garantiza que el atributo hidden siempre oculte el elemento */
+[hidden] {
+    display: none !important;
 }

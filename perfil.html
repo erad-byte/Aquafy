@@ -49,13 +49,18 @@
 
                 <div class="perfil_usuario">
 
-                    <div class="foto_usuario">♙</div>
+                    <div class="foto_usuario" id="perfil-foto">♙</div>
 
-                    <h2>Mi usuario</h2>
+                    <h2 id="perfil-titulo">Mi usuario</h2>
+
+                    <p class="alerta_error" id="perfil-error" role="alert" hidden></p>
 
                     <div class="datos_usuario">
-                        <p><strong>Nombre:</strong> Usuario</p>
-                        <p><strong>Correo:</strong> usuario@correo.com</p>
+                        <p><strong>Nombre:</strong> <span id="perfil-nombre">Usuario</span></p>
+                        <p><strong>Usuario:</strong> <span id="perfil-usuario">usuario123</span></p>
+                        <p><strong>Correo:</strong> <span id="perfil-correo">usuario@correo.com</span></p>
+                        <p id="perfil-genero-fila" hidden><strong>Género favorito:</strong> <span id="perfil-genero"></span></p>
+                        <p id="perfil-bio-fila" hidden><strong>Biografía:</strong> <span id="perfil-bio"></span></p>
                     </div>
 
                     <a href="editar-perfil.html" class="boton_perfil">Editar perfil</a>
@@ -98,6 +103,9 @@
         </div>
 
     </footer>
+
+    <script src="js/api.js" defer></script>
+    <script src="js/perfil.js" defer></script>
 
 </body>
 </html>

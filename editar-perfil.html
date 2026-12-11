@@ -54,13 +54,14 @@
                             <legend>Foto de perfil</legend>
 
                             <div class="foto_edicion">
-                                <div class="foto_usuario" aria-hidden="true">♙</div>
+                                <div class="foto_usuario" id="vista-previa-foto">♙</div>
 
                                 <div class="foto_edicion_campos">
                                     <label for="foto">Cambiar foto:</label>
                                     <input type="file" id="foto" name="foto" accept="image/*">
                                     <small class="ayuda">Formatos de imagen, máximo 2 MB.</small>
                                     <small class="mensaje_error" id="error-foto" role="alert"></small>
+                                    <button type="button" id="quitar-foto" class="boton_secundario boton_pequeno" hidden>Quitar foto</button>
                                 </div>
                             </div>
                         </fieldset>
@@ -122,6 +123,8 @@
                             <small class="mensaje_error" id="error-confirmar" role="alert"></small>
                         </fieldset>
 
+                        <p class="alerta_error" id="mensaje-error" role="alert" hidden></p>
+
                         <p class="mensaje_exito" id="mensaje-exito" role="status" hidden>
                             ✔ Tus cambios se guardaron correctamente.
                         </p>
@@ -168,5 +171,8 @@
             <div class="barra_volumen"></div>
         </div>
     </footer>
+
+    <script src="js/api.js" defer></script>
+    <script src="js/editar-perfil.js" defer></script>
 </body>
 </html>
