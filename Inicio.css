@@ -1097,3 +1097,262 @@ button.boton_secundario {
 [hidden] {
     display: none !important;
 }
+
+/* =========================
+   LOGIN Y REGISTRO (AUTH)
+========================= */
+
+body.pagina-auth,
+body:has(.panel_Principal),
+body:has(.panel_registro) {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    background: #12204d;
+    color: #1e293b;
+}
+
+/* Tarjeta dividida del Login */
+.panel_Principal {
+    display: flex;
+    width: 920px;
+    max-width: 92%;
+    min-height: 480px;
+    background-color: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.container_formulario {
+    flex: 0.85;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+}
+
+.container_formulario h1,
+.container_registro h1 {
+    color: #12204d;
+    font-size: 26px;
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+.container_formulario form,
+.container_registro form {
+    width: 100%;
+    max-width: 310px;
+}
+
+/* Campos e inputs redondeados */
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+}
+
+.campo label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #12204d;
+    margin-bottom: 5px;
+    padding-left: 10px;
+}
+
+.campo input {
+    width: 100%;
+    padding: 10px 16px;
+    border: 1.5px solid #12204d;
+    border-radius: 25px;
+    font-size: 13px;
+    color: #1e293b;
+    background-color: white;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo input:focus {
+    border-color: #273969;
+    box-shadow: 0 0 0 3px rgba(39, 57, 105, 0.2);
+}
+
+/* Retroalimentación de validación JS */
+.campo input.input-invalido {
+    border-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+.mensaje-error {
+    color: #dc2626;
+    font-size: 11px;
+    margin-top: 4px;
+    padding-left: 12px;
+    min-height: 14px;
+}
+
+.alerta-form {
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    padding: 8px 12px;
+    border-radius: 12px;
+    margin-top: 6px;
+    display: none;
+}
+
+.alerta-form.error {
+    display: block;
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+}
+
+.alerta-form.exito {
+    display: block;
+    background-color: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+}
+
+/* Botón principal */
+.registro {
+    margin-top: 16px;
+}
+
+.registro button {
+    width: 100%;
+    padding: 12px;
+    background-color: #12204d;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.registro button:hover {
+    background-color: #273969;
+}
+
+.registro button:active {
+    transform: scale(0.98);
+}
+
+/* Panel derecho del Login (Onda azul) */
+.panel_derecho {
+    flex: 1.15;
+    background-color: #000000;
+    background-image: url('img/Onda_Back.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    text-align: right;
+    gap: 10px;
+}
+
+.panel_derecho h2 {
+    color: white;
+    font-size: 36px;
+    font-weight: 700;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
+}
+
+.subtitulo-panel {
+    color: #aab4d1;
+    font-size: 13px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.btn-secundario {
+    display: inline-block;
+    padding: 10px 24px;
+    background-color: rgba(18, 32, 77, 0.88);
+    color: white;
+    border: 1.5px solid white;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-secundario:hover {
+    background-color: white;
+    color: #12204d;
+}
+
+/* Tarjeta centrada del Registro */
+.panel_registro {
+    display: flex;
+    width: 430px;
+    max-width: 92%;
+    background-color: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.container_registro {
+    position: relative;
+    flex: 1;
+    padding: 40px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+}
+
+.btn-regresar {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #12204d;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.btn-regresar:hover {
+    background-color: #e2e8f0;
+    transform: translateX(-2px);
+}
+
+/* Responsivo */
+@media (max-width: 750px) {
+    .panel_Principal {
+        flex-direction: column;
+    }
+
+    .panel_derecho {
+        min-height: 220px;
+        align-items: center;
+        text-align: center;
+        padding: 30px 20px;
+    }
+
+    .panel_derecho h2 {
+        font-size: 28px;
+    }
+}
