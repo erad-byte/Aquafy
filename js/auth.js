@@ -75,9 +75,10 @@ if (formLogin) {
 
         for (let i = 0; i < listaUsuarios.length; i++) {
             const u = listaUsuarios[i];
-            const coincideIdentificador =
-                u.correo.toLowerCase() === datoUsuario.toLowerCase() ||
-                u.nombre.toLowerCase() === datoUsuario.toLowerCase();
+    const coincideIdentificador =
+    u.correo.toLowerCase() === datoUsuario.toLowerCase() ||
+    u.nombre.toLowerCase() === datoUsuario.toLowerCase() ||
+    (u.usuario && u.usuario.toLowerCase() === datoUsuario.toLowerCase());
 
             if (coincideIdentificador && u.password === password) {
                 usuarioEncontrado = u;
