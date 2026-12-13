@@ -60,6 +60,25 @@ function bibliotecaCrear(etiqueta, clase = '', texto = '') {
     return nodo;
 }
 
+function bibliotecaPintarPortada(elemento, cancion, textoFallback = '♫') {
+    const portada = cancion?.portada || '';
+    const esImagen = portada.startsWith('data:image/') || portada.startsWith('http');
+
+    if (esImagen) {
+        elemento.className = 'mini_portada';
+        elemento.textContent = '';
+        elemento.style.backgroundImage = `url("${portada}")`;
+        elemento.style.backgroundSize = 'cover';
+        elemento.style.backgroundPosition = 'center';
+    } else {
+        elemento.className = `mini_portada ${portada}`.trim();
+        elemento.textContent = cancion ? (textoFallback || cancion.simbolo || '♫') : '♫';
+        elemento.style.backgroundImage = '';
+        elemento.style.backgroundSize = '';
+        elemento.style.backgroundPosition = '';
+    }
+}
+
 function bibliotecaFormatoTiempo(segundos) {
     const valor = Math.max(0, Number(segundos) || 0);
     return `${Math.floor(valor / 60)}:${String(Math.floor(valor % 60)).padStart(2, '0')}`;
@@ -94,7 +113,8 @@ function bibliotecaCrearFilaCancion(cancion, indice) {
     const fila = bibliotecaCrear('li', 'fila-cancion');
     fila.dataset.reproducirId = cancion.id;
 
-    const portada = bibliotecaCrear('div', `mini_portada ${cancion.portada || ''}`, cancion.simbolo || '♫');
+    const portada = bibliotecaCrear('div', 'mini_portada');
+    bibliotecaPintarPortada(portada, cancion, cancion.simbolo || '♫');
     portada.setAttribute('aria-hidden', 'true');
 
     const textos = bibliotecaCrear('div');
@@ -161,7 +181,8 @@ function bibliotecaCrearFilaGrupo(nombre, canciones, indice, tipo) {
         ? `${albumes.length} ${albumes.length === 1 ? 'álbum' : 'álbumes'}`
         : (artistas.join(', ') || 'Artista desconocido');
 
-    const portada = bibliotecaCrear('div', `mini_portada ${primera.portada || ''}`, esArtista ? '♙' : (primera.simbolo || '♫'));
+    const portada = bibliotecaCrear('div', 'mini_portada');
+    bibliotecaPintarPortada(portada, primera, esArtista ? '♙' : (primera.simbolo || '♫'));
     portada.setAttribute('aria-hidden', 'true');
     const textos = bibliotecaCrear('div');
     textos.append(
@@ -301,8 +322,7 @@ function bibliotecaActualizarReproductor() {
 
     player.titulo.textContent = cancion ? cancion.titulo : 'Selecciona una canción';
     player.artista.textContent = cancion ? cancion.artista : 'Aquafy';
-    player.portada.className = cancion ? `mini_portada ${cancion.portada || ''}` : 'mini_portada';
-    player.portada.textContent = cancion ? (cancion.simbolo || '♫') : '♫';
+    bibliotecaPintarPortada(player.portada, cancion, cancion?.simbolo || '♫');
     player.play.textContent = bibliotecaEstado.reproduciendo ? '⏸' : '▶';
     player.play.setAttribute('aria-label', etiqueta);
     bibliotecaElementos.botonBanner.textContent = bibliotecaEstado.reproduciendo ? '⏸' : '▶';

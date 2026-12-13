@@ -1,4 +1,3 @@
-
 'use strict';
 
 const campoBusqueda = document.getElementById('campo-busqueda');
@@ -15,6 +14,25 @@ function formatearDuracion(segundos) {
     return `${minutos}:${String(segundosRestantes).padStart(2, '0')}`;
 }
 
+function aplicarPortada(elemento, claseBase, cancion) {
+    const valorPortada = cancion?.portada || '';
+    const esImagen = valorPortada.startsWith('data:image/') || valorPortada.startsWith('http');
+
+    if (esImagen) {
+        elemento.className = claseBase;
+        elemento.textContent = '';
+        elemento.style.backgroundImage = `url("${valorPortada}")`;
+        elemento.style.backgroundSize = 'cover';
+        elemento.style.backgroundPosition = 'center';
+    } else {
+        elemento.className = `${claseBase} ${valorPortada}`.trim();
+        elemento.textContent = cancion?.simbolo || '♫';
+        elemento.style.backgroundImage = '';
+        elemento.style.backgroundSize = '';
+        elemento.style.backgroundPosition = '';
+    }
+}
+
 function mostrarResultados(lista) {
     contenedorResultados.innerHTML = '';
 
@@ -29,8 +47,7 @@ function mostrarResultados(lista) {
         tarjeta.className = 'tarjeta';
 
         const portada = document.createElement('div');
-        portada.className = `portada ${cancion.portada}`;
-        portada.textContent = cancion.simbolo || '♫';
+        aplicarPortada(portada, 'portada', cancion);
 
         const titulo = document.createElement('h3');
         titulo.textContent = cancion.titulo;
@@ -70,8 +87,7 @@ function seleccionarCancion(cancion) {
 
     if (!miniPortada || !reproductor) return;
 
-    miniPortada.className = `mini_portada ${cancion.portada}`;
-    miniPortada.textContent = cancion.simbolo || '♫';
+    aplicarPortada(miniPortada, 'mini_portada', cancion);
 
     const titulo = reproductor.querySelector('h4');
     const artista = reproductor.querySelector('p');

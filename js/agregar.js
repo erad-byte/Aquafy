@@ -1,4 +1,3 @@
-
 'use strict';
 
 // ===================================
@@ -7,6 +6,8 @@
 
 const formulario = document.getElementById('form-agregar-cancion');
 const mensaje = document.getElementById('mensaje-formulario');
+const inputPortada = document.getElementById('portada');
+const TAMANO_MAX_PORTADA = 2 * 1024 * 1024; // 2 MB
 
 // ===================================
 // MOSTRAR MENSAJES
@@ -26,6 +27,38 @@ function limpiarFormulario() {
 }
 
 // ===================================
+// PROCESAR IMAGEN DE PORTADA
+// ===================================
+
+function redimensionarPortada(archivo, lado = 300) {
+    return new Promise((resolver, rechazar) => {
+        const url = URL.createObjectURL(archivo);
+        const imagen = new Image();
+
+        imagen.onload = () => {
+            const lienzo = document.createElement('canvas');
+            lienzo.width = lado;
+            lienzo.height = lado;
+
+            const corte = Math.min(imagen.width, imagen.height);
+            const x = (imagen.width - corte) / 2;
+            const y = (imagen.height - corte) / 2;
+            lienzo.getContext('2d').drawImage(imagen, x, y, corte, corte, 0, 0, lado, lado);
+
+            URL.revokeObjectURL(url);
+            resolver(lienzo.toDataURL('image/jpeg', 0.85));
+        };
+
+        imagen.onerror = () => {
+            URL.revokeObjectURL(url);
+            rechazar(new Error('No se pudo leer la imagen seleccionada.'));
+        };
+
+        imagen.src = url;
+    });
+}
+
+// ===================================
 // AGREGAR CANCIÓN
 // ===================================
 
@@ -36,6 +69,7 @@ async function agregarCancion(event) {
     const artista = document.getElementById('artista').value.trim();
     const album = document.getElementById('album').value.trim();
     const genero = document.getElementById('genero').value;
+    const archivoPortada = inputPortada ? inputPortada.files[0] : null;
 
     if (!titulo || !artista || !genero) {
         mostrarMensaje(
@@ -45,12 +79,32 @@ async function agregarCancion(event) {
         return;
     }
 
+    let portadaBase64 = '';
+
+    if (archivoPortada) {
+        if (!archivoPortada.type.startsWith('image/')) {
+            mostrarMensaje('El archivo de portada debe ser una imagen (JPG, PNG, WEBP...).', 'estado_error');
+            return;
+        }
+        if (archivoPortada.size > TAMANO_MAX_PORTADA) {
+            mostrarMensaje('La imagen de portada pesa más de 2 MB. Elige una más ligera.', 'estado_error');
+            return;
+        }
+        try {
+            portadaBase64 = await redimensionarPortada(archivoPortada);
+        } catch (err) {
+            mostrarMensaje(err.message, 'estado_error');
+            return;
+        }
+    }
+
     const nuevaCancion = {
         titulo: titulo,
         artista: artista,
         album: album,
         genero: genero,
-        duracion: 180
+        duracion: 180,
+        portada: portadaBase64
     };
 
     try {

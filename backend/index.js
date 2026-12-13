@@ -176,6 +176,9 @@ app.post('/api/canciones', (req, res) => {
         return responderError(res, 400, error.mensaje, error.campo);
     }
 
+    const tieneImagen = typeof datos.portada === 'string' &&
+        (datos.portada.startsWith('data:image/') || datos.portada.startsWith('http'));
+
     const nuevaCancion = {
         id: siguienteId++,
         titulo: String(datos.titulo).trim(),
@@ -183,8 +186,8 @@ app.post('/api/canciones', (req, res) => {
         album: String(datos.album || '').trim(),
         genero: datos.genero || '',
         duracion: datos.duracion || 180,
-        portada: 'portada' + ((siguienteId % 8) + 1),
-        simbolo: SIMBOLOS[siguienteId % SIMBOLOS.length]
+        portada: tieneImagen ? datos.portada : 'portada' + ((siguienteId % 8) + 1),
+        simbolo: tieneImagen ? '' : SIMBOLOS[siguienteId % SIMBOLOS.length]
     };
 
     canciones.push(nuevaCancion);

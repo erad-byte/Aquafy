@@ -1,7 +1,7 @@
 /* =====================================================================
    favoritos.js - Funcionalidad de la página "Canciones favoritas"
-   - Leer favoritas (GET), quitar (DELETE) y deshacer (POST)
-   - Ordenar la lista, resumen dinámico y reproductor simulado
+- Leer favoritas (GET), quitar (DELETE) y deshacer (POST)
+- Ordenar la lista, resumen dinámico y reproductor simulado
    Requiere js/api.js
    ===================================================================== */
 'use strict';
@@ -65,6 +65,25 @@ function crear(etiqueta, clase = '', texto = '') {
     return nodo;
 }
 
+function pintarPortada(elemento, cancion) {
+    const valorPortada = cancion?.portada || '';
+    const esImagen = valorPortada.startsWith('data:image/') || valorPortada.startsWith('http');
+
+    if (esImagen) {
+        elemento.className = 'mini_portada';
+        elemento.textContent = '';
+        elemento.style.backgroundImage = `url("${valorPortada}")`;
+        elemento.style.backgroundSize = 'cover';
+        elemento.style.backgroundPosition = 'center';
+    } else {
+        elemento.className = cancion ? `mini_portada ${valorPortada}`.trim() : 'mini_portada';
+        elemento.textContent = cancion ? (cancion.simbolo || '♫') : '♫';
+        elemento.style.backgroundImage = '';
+        elemento.style.backgroundSize = '';
+        elemento.style.backgroundPosition = '';
+    }
+}
+
 function formatearTiempo(totalSegundos) {
     const minutos = Math.floor(totalSegundos / 60);
     const segundos = String(Math.floor(totalSegundos % 60)).padStart(2, '0');
@@ -107,7 +126,8 @@ function crearFila(cancion, indice) {
     fila.dataset.id = cancion.id;
     fila.tabIndex = 0;
 
-    const portada = crear('div', `mini_portada ${cancion.portada}`, cancion.simbolo);
+    const portada = crear('div', 'mini_portada');
+    pintarPortada(portada, cancion);
     portada.setAttribute('aria-hidden', 'true');
 
     const textos = crear('div');
@@ -244,8 +264,7 @@ function actualizarReproductor() {
 
     p.titulo.textContent = cancion ? cancion.titulo : 'Selecciona una canción';
     p.artista.textContent = cancion ? cancion.artista : 'Aquafy';
-    p.portada.className = cancion ? `mini_portada ${cancion.portada}` : 'mini_portada';
-    p.portada.textContent = cancion ? cancion.simbolo : '♫';
+    pintarPortada(p.portada, cancion);
 
     p.play.textContent = icono;
     p.play.setAttribute('aria-label', accion);

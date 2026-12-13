@@ -1,4 +1,3 @@
-
 'use strict';
 
 // ===================================
@@ -58,6 +57,29 @@ function formatearDuracion(segundos) {
 }
 
 // ===================================
+// PINTAR PORTADA (IMAGEN O CLASE)
+// ===================================
+
+function aplicarPortada(elemento, claseBase, cancion) {
+    const valorPortada = cancion?.portada || '';
+    const esImagen = valorPortada.startsWith('data:image/') || valorPortada.startsWith('http');
+
+    if (esImagen) {
+        elemento.className = claseBase;
+        elemento.textContent = '';
+        elemento.style.backgroundImage = `url("${valorPortada}")`;
+        elemento.style.backgroundSize = 'cover';
+        elemento.style.backgroundPosition = 'center';
+    } else {
+        elemento.className = `${claseBase} ${valorPortada}`.trim();
+        elemento.textContent = cancion?.simbolo || '♫';
+        elemento.style.backgroundImage = '';
+        elemento.style.backgroundSize = '';
+        elemento.style.backgroundPosition = '';
+    }
+}
+
+// ===================================
 // REPRODUCTOR VISUAL
 // ===================================
 
@@ -70,8 +92,7 @@ function seleccionarCancion(cancion) {
     const titulo = reproductor.querySelector('.cancion h4');
     const artista = reproductor.querySelector('.cancion p');
 
-    portada.className = `mini_portada ${cancion.portada}`;
-    portada.textContent = cancion.simbolo || '♫';
+    aplicarPortada(portada, 'mini_portada', cancion);
 
     titulo.textContent = cancion.titulo;
     artista.textContent = cancion.artista;
@@ -106,8 +127,7 @@ function mostrarCanciones(canciones) {
         );
 
         const portada = document.createElement('div');
-        portada.className = `portada ${cancion.portada}`;
-        portada.textContent = cancion.simbolo || '♫';
+        aplicarPortada(portada, 'portada', cancion);
 
         const titulo = document.createElement('h3');
         titulo.textContent = cancion.titulo;
