@@ -49,10 +49,10 @@
                     <span class="biblioteca-etiqueta">TU COLECCIÓN</span>
                     <h1>Mi biblioteca</h1>
                     <p>Organiza y disfruta las canciones que te gustan.</p>
-                    <span class="biblioteca-cantidad">12 canciones · 4 artistas</span>
+                    <span class="biblioteca-cantidad">Cargando colección…</span>
                 </div>
 
-                <button class="boton-reproducir" type="button" aria-label="Reproducir biblioteca">
+                <button class="boton-reproducir" type="button" aria-label="Reproducir biblioteca" disabled>
                     ▶
                 </button>
             </section>
@@ -62,30 +62,49 @@
                     <h2>Tu música</h2>
 
                     <div class="biblioteca-filtros">
-                        <button class="filtro activo" type="button">Todo</button>
-                        <button class="filtro" type="button">Canciones</button>
-                        <button class="filtro" type="button">Artistas</button>
-                        <button class="filtro" type="button">Álbumes</button>
+                        <button class="filtro activo" type="button" data-vista="todo" aria-pressed="true">Todo</button>
+                        <button class="filtro" type="button" data-vista="canciones" aria-pressed="false">Canciones</button>
+                        <button class="filtro" type="button" data-vista="artistas" aria-pressed="false">Artistas</button>
+                        <button class="filtro" type="button" data-vista="albumes" aria-pressed="false">Álbumes</button>
                     </div>
                 </div>
 
                 <div class="tabla-canciones">
                     <div class="fila-cancion fila-encabezado">
-                        <span>#</span>
-                        <span>Título</span>
-                        <span>Álbum</span>
-                        <span>Duración</span>
+                        <span data-columna="numero">#</span>
+                        <span data-columna="titulo">Título</span>
+                        <span data-columna="album">Álbum</span>
+                        <span data-columna="duracion">Duración</span>
                         <span></span>
                     </div>
 
-                    <div class="fila-cancion">
-                        
+                    <p class="estado_vacio" id="biblioteca-cargando" role="status">Cargando canciones…</p>
+                    <div class="estado_vacio estado_error" id="biblioteca-error" role="alert" hidden>
+                        <p id="biblioteca-error-texto"></p>
+                        <button class="boton_secundario" id="biblioteca-reintentar" type="button">Reintentar</button>
                     </div>
+                    <p class="estado_vacio" id="biblioteca-vacia" hidden>No hay canciones en la biblioteca todavía.</p>
+                    <ol class="lista_biblioteca" id="lista-biblioteca" aria-label="Canciones de la biblioteca"></ol>
                 </div>
             </section>
 
         </main>
     </div>
+
+    <dialog class="dialogo-eliminar" id="dialogo-eliminar" aria-labelledby="dialogo-eliminar-titulo" aria-describedby="dialogo-eliminar-mensaje">
+        <div class="dialogo-eliminar-contenido">
+            <div class="dialogo-eliminar-icono" aria-hidden="true">!</div>
+            <div class="dialogo-eliminar-texto">
+                <span class="dialogo-eliminar-etiqueta">CONFIRMAR ACCIÓN</span>
+                <h2 id="dialogo-eliminar-titulo">¿Eliminar canción?</h2>
+                <p id="dialogo-eliminar-mensaje"></p>
+            </div>
+            <div class="dialogo-eliminar-acciones">
+                <button class="dialogo-boton-cancelar" id="cancelar-eliminar" type="button">Cancelar</button>
+                <button class="dialogo-boton-confirmar" id="confirmar-eliminar" type="button">Eliminar canción</button>
+            </div>
+        </div>
+    </dialog>
 
     <footer class="reproductor">
         <div class="cancion">
@@ -115,5 +134,7 @@
             <div class="barra_volumen"></div>
         </div>
     </footer>
+    <script src="js/api.js" defer></script>
+    <script src="js/biblioteca.js" defer></script>
 </body>
 </html>

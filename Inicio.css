@@ -476,6 +476,81 @@ body {
 
 }
 
+/* Menú de opciones de cada canción en Mi biblioteca */
+.tabla-canciones > .fila-cancion,
+.lista_biblioteca > .fila-cancion {
+    position: relative;
+    grid-template-columns: 35px minmax(180px, 2fr) minmax(120px, 1.5fr) 75px 44px;
+}
+
+.lista_biblioteca > .fila-cancion {
+    overflow: visible;
+}
+
+.acciones-biblioteca {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.boton-opciones-cancion {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #c5c9d8;
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.boton-opciones-cancion:hover,
+.boton-opciones-cancion[aria-expanded="true"] {
+    background: #273969;
+    color: white;
+}
+
+.menu-opciones-cancion {
+    position: absolute;
+    z-index: 30;
+    top: 38px;
+    right: 0;
+    width: 195px;
+    padding: 6px;
+    border: 1px solid #35354a;
+    border-radius: 9px;
+    background: #1b1b2a;
+    box-shadow: 0 8px 24px #0009;
+}
+
+.menu-opciones-cancion[hidden] {
+    display: none;
+}
+
+.opcion-menu-cancion {
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #f2f3f8;
+    text-align: left;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.opcion-menu-cancion:hover,
+.opcion-menu-cancion:focus-visible {
+    outline: none;
+    background: #273969;
+}
+
+.opcion-menu-cancion.opcion-peligro:hover,
+.opcion-menu-cancion.opcion-peligro:focus-visible {
+    background: #5c2937;
+}
+
 /* =========================
    MI BIBLIOTECA
 ========================= */
@@ -621,6 +696,37 @@ body {
     border-radius: 0;
     font-size: 11px;
     text-transform: uppercase;
+}
+
+.lista_biblioteca {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lista_biblioteca .fila-cancion {
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.lista_biblioteca .fila-cancion:focus-visible {
+    outline: 2px solid #5367a5;
+}
+
+.biblioteca-indicador {
+    color: #7fb2ff;
+    text-align: center;
+    opacity: 0;
+}
+
+.lista_biblioteca .fila-cancion:hover .biblioteca-indicador,
+.lista_biblioteca .fila-cancion.reproduciendo .biblioteca-indicador {
+    opacity: 1;
+}
+
+.boton-reproducir:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
 }
 
 /* Ajuste para los elementos de una canción cuando los agregues al HTML */
@@ -1419,5 +1525,145 @@ body:has(.panel_registro) {
     .mini_portada {
         width: 38px;
         height: 38px;
+    }
+}
+
+/* Ajuste de columnas para el botón de opciones de Mi biblioteca */
+.tabla-canciones > .fila-cancion,
+.lista_biblioteca > .fila-cancion {
+    grid-template-columns: 35px minmax(180px, 2fr) minmax(120px, 1.5fr) 75px 44px;
+}
+
+@media (max-width: 700px) {
+    .tabla-canciones > .fila-cancion,
+    .lista_biblioteca > .fila-cancion {
+        grid-template-columns: 25px minmax(140px, 1fr) 55px 40px;
+    }
+}
+
+@media (max-width: 450px) {
+    .tabla-canciones > .fila-cancion,
+    .lista_biblioteca > .fila-cancion {
+        grid-template-columns: 20px minmax(120px, 1fr) 45px 38px;
+    }
+}
+
+/* Confirmación personalizada para eliminar una canción */
+.dialogo-eliminar {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: min(460px, calc(100vw - 32px));
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 1px solid #34364d;
+    border-radius: 16px;
+    background: #171824;
+    color: white;
+    box-shadow: 0 24px 70px #0009;
+    transform: translate(-50%, -50%);
+}
+
+.dialogo-eliminar::backdrop {
+    background: #050711bb;
+    backdrop-filter: blur(4px);
+}
+
+.dialogo-eliminar-contenido {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 18px;
+    padding: 26px;
+}
+
+.dialogo-eliminar-icono {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #9d5365;
+    border-radius: 50%;
+    background: #472432;
+    color: #ffb4c1;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.dialogo-eliminar-etiqueta {
+    color: #aab4d1;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.6px;
+}
+
+.dialogo-eliminar-texto h2 {
+    margin: 5px 0 9px;
+    font-size: 20px;
+}
+
+.dialogo-eliminar-texto p {
+    color: #c5c9d8;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.dialogo-eliminar-acciones {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.dialogo-eliminar-acciones button {
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.dialogo-boton-cancelar {
+    border: 1px solid #454555;
+    background: transparent;
+    color: #e0e2eb;
+}
+
+.dialogo-boton-cancelar:hover {
+    background: #252638;
+}
+
+.dialogo-boton-confirmar {
+    border: 1px solid #bd536b;
+    background: #a83852;
+    color: white;
+}
+
+.dialogo-boton-confirmar:hover {
+    background: #c04761;
+}
+
+.dialogo-eliminar-acciones button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+@media (max-width: 450px) {
+    .dialogo-eliminar-contenido {
+        grid-template-columns: 38px 1fr;
+        gap: 13px;
+        padding: 21px;
+    }
+
+    .dialogo-eliminar-icono {
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+    }
+
+    .dialogo-eliminar-acciones button {
+        padding: 0 12px;
     }
 }
