@@ -1356,3 +1356,68 @@ body:has(.panel_registro) {
         font-size: 28px;
     }
 }
+
+
+
+/* =========================
+   INICIO - FUNCIONALIDAD JS
+========================= */
+
+.tarjeta {
+    position: relative;
+}
+
+.tarjeta .artista {
+    color: #aab4d1;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.tarjeta.seleccionada {
+    outline: 2px solid #5367a5;
+}
+
+.tarjeta .portada img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.tarjeta .portada {
+    overflow: hidden;
+}
+
+.estado_inicio {
+    color: #aab4d1;
+    padding: 20px 0;
+}
+
+.estado_inicio.error {
+    color: #ff8a8a;
+}
+
+.tarjeta button {
+    margin-top: 12px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 20px;
+    background: #273969;
+    color: white;
+    cursor: pointer;
+}
+
+.tarjeta button:hover {
+    background: #5367a5;
+}
+
+@media (max-width: 600px) {
+    .reproductor {
+        padding: 10px;
+    }
+
+    .mini_portada {
+        width: 38px;
+        height: 38px;
+    }
+}
