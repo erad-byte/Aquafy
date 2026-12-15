@@ -1,34 +1,26 @@
 'use strict';
 
-// ===================================
-// ELEMENTOS DEL FORMULARIO
-// ===================================
+/* ELEMENTOS DEL FORMULARIO */
 
 const formulario = document.getElementById('form-agregar-cancion');
 const mensaje = document.getElementById('mensaje-formulario');
 const inputPortada = document.getElementById('portada');
 const TAMANO_MAX_PORTADA = 2 * 1024 * 1024; // 2 MB
 
-// ===================================
-// MOSTRAR MENSAJES
-// ===================================
+/* MOSTRAR MENSAJES */
 
 function mostrarMensaje(texto, tipo) {
     mensaje.textContent = texto;
     mensaje.className = tipo;
 }
 
-// ===================================
-// LIMPIAR FORMULARIO
-// ===================================
+/* LIMPIAR FORMULARIO */
 
 function limpiarFormulario() {
     formulario.reset();
 }
 
-// ===================================
-// PROCESAR IMAGEN DE PORTADA
-// ===================================
+/* PROCESAR IMAGEN DE PORTADA */
 
 function redimensionarPortada(archivo, lado = 300) {
     return new Promise((resolver, rechazar) => {
@@ -58,9 +50,8 @@ function redimensionarPortada(archivo, lado = 300) {
     });
 }
 
-// ===================================
-// AGREGAR CANCIÓN
-// ===================================
+
+/* AGREGAR CANCIÓN */
 
 async function agregarCancion(event) {
     event.preventDefault();
@@ -143,8 +134,6 @@ async function agregarCancion(event) {
     }
 }
 
-// ===================================
-// EVENTOS
-// ===================================
+/* EVENTOS */
 
 formulario.addEventListener('submit', agregarCancion);

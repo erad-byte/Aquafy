@@ -42,7 +42,7 @@ function mostrarAlertaGeneral(idAlerta, mensaje, tipo) {
     alerta.className = "alerta-form " + tipo;
 }
 
-// ==================== LOGIN (index.html) ====================
+// ==================== LOGIN  ====================
 const formLogin = document.getElementById("formLogin");
 
 if (formLogin) {
@@ -69,7 +69,6 @@ if (formLogin) {
             return;
         }
 
-        // Busca el usuario recorriendo el arreglo con un ciclo FOR
         const listaUsuarios = obtenerUsuarios();
         let usuarioEncontrado = null;
 
@@ -99,7 +98,7 @@ if (formLogin) {
     });
 }
 
-// ==================== REGISTRO (registro.html) ====================
+// ==================== REGISTRO ====================
 const formRegistro = document.getElementById("formRegistro");
 
 if (formRegistro) {
@@ -138,7 +137,6 @@ if (formRegistro) {
             return;
         }
 
-        // Verifica con ciclo FOR que no se repita el correo ni el usuario
         const listaUsuarios = obtenerUsuarios();
         let yaExiste = false;
 

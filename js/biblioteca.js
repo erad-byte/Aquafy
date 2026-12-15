@@ -1,5 +1,4 @@
-/* Funcionalidad de la página "Mi biblioteca".
-   Requiere js/api.js y el servidor de canciones de Aquafy. */
+
 'use strict';
 
 const bibliotecaEstado = {

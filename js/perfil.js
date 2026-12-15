@@ -1,8 +1,4 @@
 
-/* =========================================================
-   perfil.js - Muestra los datos de la cuenta que inició sesión
-   ========================================================= */
-
 'use strict';
 
 function cargarPerfil() {
@@ -29,7 +25,6 @@ function cargarPerfil() {
             throw new Error('No se encontró la cuenta activa.');
         }
 
-        // Completa el nombre de usuario si la cuenta todavía no lo tiene.
         if (!usuario.usuario) {
             usuario.usuario = usuario.nombre
                 .normalize('NFD')
@@ -41,7 +36,6 @@ function cargarPerfil() {
             localStorage.setItem('aquafy_usuarios', JSON.stringify(usuarios));
         }
 
-        // Actualiza también la sesión activa.
         localStorage.setItem('usuarioActivo', JSON.stringify(usuario));
 
         elemento('perfil-titulo').textContent = usuario.nombre || 'Mi perfil';

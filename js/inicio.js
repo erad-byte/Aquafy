@@ -1,9 +1,6 @@
 'use strict';
 
-// ===================================
 // BIENVENIDA DEL USUARIO
-// ===================================
-
 function mostrarBienvenida() {
     const elementoBienvenida = document.getElementById('bienvenida-usuario');
 
@@ -27,10 +24,7 @@ function mostrarBienvenida() {
     }
 }
 
-// ===================================
 // CERRAR SESIÓN
-// ===================================
-
 function configurarCerrarSesion() {
     const enlaceCerrarSesion = document.querySelector('.cerrar_sesion a');
 
@@ -45,9 +39,7 @@ function configurarCerrarSesion() {
     });
 }
 
-// ===================================
 // FORMATO DE DURACIÓN
-// ===================================
 
 function formatearDuracion(segundos) {
     const minutos = Math.floor(segundos / 60);
@@ -56,9 +48,7 @@ function formatearDuracion(segundos) {
     return `${minutos}:${String(resto).padStart(2, '0')}`;
 }
 
-// ===================================
-// PINTAR PORTADA (IMAGEN O CLASE)
-// ===================================
+// PINTAR PORTADA
 
 function aplicarPortada(elemento, claseBase, cancion) {
     const valorPortada = cancion?.portada || '';
@@ -79,9 +69,7 @@ function aplicarPortada(elemento, claseBase, cancion) {
     }
 }
 
-// ===================================
 // REPRODUCTOR VISUAL
-// ===================================
 
 function seleccionarCancion(cancion) {
     const reproductor = document.querySelector('.reproductor');
@@ -100,9 +88,7 @@ function seleccionarCancion(cancion) {
     console.log('Canción seleccionada:', cancion.titulo);
 }
 
-// ===================================
 // MOSTRAR CANCIONES
-// ===================================
 
 function mostrarCanciones(canciones) {
     const contenedor = document.getElementById('contenedor-canciones');
@@ -155,9 +141,7 @@ function mostrarCanciones(canciones) {
     });
 }
 
-// ===================================
 // CONSULTAR API
-// ===================================
 
 async function cargarCanciones() {
     const contenedor = document.getElementById('contenedor-canciones');
@@ -181,9 +165,7 @@ async function cargarCanciones() {
     }
 }
 
-// ===================================
 // INICIALIZAR INICIO
-// ===================================
 
 document.addEventListener('DOMContentLoaded', function () {
     mostrarBienvenida();

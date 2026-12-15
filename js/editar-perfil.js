@@ -1,9 +1,4 @@
 
-/* =========================================================
-   editar-perfil.js
-   Edita los datos de la cuenta que inició sesión.
-   Utiliza localStorage: aquafy_usuarios y usuarioActivo.
-   ========================================================= */
 
 'use strict';
 
@@ -433,13 +428,11 @@ formulario.addEventListener('submit', evento => {
     setGuardando(true);
 
     try {
-        // Conserva el ID y los demás datos de la cuenta.
         const cuentaActualizada = {
             ...cuentaActual,
             ...datos
         };
 
-        // Solo cambia la contraseña si se escribió una nueva.
         if (campos.password_nueva.value) {
             cuentaActualizada.password = campos.password_nueva.value;
         }

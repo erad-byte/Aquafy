@@ -2,10 +2,8 @@ const express = require('express');
 const path = require('path');
 const app = express();
 
-//Middleware para recibir json (limite mayor porque el perfil guarda la foto en base64)
 app.use(express.json({ limit: '1mb' }));
 
-//Servir las paginas del proyecto (HTML, CSS, JS e imagenes) que estan en la carpeta de arriba
 app.use(express.static(path.join(__dirname, '..')));
 
 /* ------------------------------ DATOS ------------------------------ */
@@ -17,7 +15,7 @@ const CORREOS_REGISTRADOS = ['admin@aquafy.com'];
 
 let siguienteId = 9;
 
-//Catalogo de canciones
+/* Catalogo de canciones */
 let canciones = [
     { id: 1, titulo: 'Olas de medianoche', artista: 'Marea Azul', album: 'Rumbo al mar', genero: 'Indie', duracion: 222, portada: 'portada2', simbolo: '♫' },
     { id: 2, titulo: 'Corriente', artista: 'Luna Líquida', album: 'Aguas claras', genero: 'Electrónica', duracion: 245, portada: 'portada4', simbolo: '♪' },
@@ -29,7 +27,7 @@ let canciones = [
     { id: 8, titulo: 'Camino de sal', artista: 'Delta 9', album: 'Mareas vivas', genero: 'Rock', duracion: 264, portada: 'portada6', simbolo: '♫' }
 ];
 
-//Favoritas: solo guardan el id de la cancion y cuando se agrego
+/* Favoritas: solo guardan el id de la cancion y cuando se agrego */
 const ahora = Date.now();
 let favoritos = [
     { cancionId: 1, agregadaEn: ahora - 1000 * 60 },
@@ -39,7 +37,7 @@ let favoritos = [
     { cancionId: 5, agregadaEn: ahora - 1000 * 60 * 5 }
 ];
 
-//Perfil del usuario
+/* Perfil del usuario */
 let perfil = {
     nombre: 'Usuario',
     usuario: 'usuario123',
@@ -57,13 +55,11 @@ function responderError(res, estado, mensaje, campo) {
     return res.status(estado).json(cuerpo);
 }
 
-//Une la cancion con la fecha en que se agrego a favoritas
 function armarFavorita(registro) {
     const cancion = canciones.find(c => c.id === registro.cancionId);
     return { ...cancion, agregadaEn: registro.agregadaEn };
 }
 
-//Devuelve { mensaje, campo } si los datos de la cancion no son validos, o null si estan bien
 function validarCancion(datos) {
     const titulo = String(datos.titulo || '').trim();
     const artista = String(datos.artista || '').trim();
@@ -85,9 +81,8 @@ function validarCancion(datos) {
     return null;
 }
 
-/* ------------------------- FAVORITAS (/api/favoritos) ------------------------- */
+/* ------------------------- FAVORITAS ------------------------- */
 
-//READ - Obtener todas las canciones favoritas
 app.get('/api/favoritos', (req, res) => {
     res.status(200).json({
         mensaje: 'Lista de canciones favoritas',
@@ -95,7 +90,6 @@ app.get('/api/favoritos', (req, res) => {
     });
 });
 
-//CREATE - Agregar una cancion a favoritas
 app.post('/api/favoritos', (req, res) => {
     const datos = req.body || {};
     const id = parseInt(datos.id);
@@ -127,7 +121,6 @@ app.post('/api/favoritos', (req, res) => {
     });
 });
 
-//DELETE - Quitar una cancion de favoritas
 app.delete('/api/favoritos/:id', (req, res) => {
     const id = parseInt(req.params.id);
 
@@ -144,9 +137,8 @@ app.delete('/api/favoritos/:id', (req, res) => {
     });
 });
 
-/* ------------------------- CANCIONES (/api/canciones) ------------------------- */
+/* ------------------------- CANCIONES ------------------------- */
 
-//READ - Obtener todas las canciones
 app.get('/api/canciones', (req, res) => {
     res.status(200).json({
         mensaje: 'Lista de canciones',
@@ -154,7 +146,6 @@ app.get('/api/canciones', (req, res) => {
     });
 });
 
-//READ - Obtener una cancion por ID
 app.get('/api/canciones/:id', (req, res) => {
     const id = parseInt(req.params.id);
 
@@ -167,7 +158,6 @@ app.get('/api/canciones/:id', (req, res) => {
     res.status(200).json(cancion);
 });
 
-//CREATE - Agregar una cancion
 app.post('/api/canciones', (req, res) => {
     const datos = req.body || {};
     const error = validarCancion(datos);
@@ -198,7 +188,6 @@ app.post('/api/canciones', (req, res) => {
     });
 });
 
-//UPDATE - Modificar una cancion
 app.put('/api/canciones/:id', (req, res) => {
     const id = parseInt(req.params.id);
 
@@ -227,7 +216,6 @@ app.put('/api/canciones/:id', (req, res) => {
     });
 });
 
-//DELETE - Eliminar una cancion
 app.delete('/api/canciones/:id', (req, res) => {
     const id = parseInt(req.params.id);
 
@@ -239,7 +227,6 @@ app.delete('/api/canciones/:id', (req, res) => {
 
     canciones.splice(indice, 1);
 
-    //Si estaba en favoritas, tambien se quita de ahi
     favoritos = favoritos.filter(f => f.cancionId !== id);
 
     res.status(200).json({
@@ -247,14 +234,12 @@ app.delete('/api/canciones/:id', (req, res) => {
     });
 });
 
-/* --------------------------- PERFIL (/api/perfil) --------------------------- */
+/* --------------------------- PERFIL --------------------------- */
 
-//READ - Obtener el perfil del usuario
 app.get('/api/perfil', (req, res) => {
     res.status(200).json(perfil);
 });
 
-//UPDATE - Modificar el perfil del usuario
 app.put('/api/perfil', (req, res) => {
     const datos = req.body || {};
     const nombre = String(datos.nombre || '').trim();
@@ -309,12 +294,10 @@ app.put('/api/perfil', (req, res) => {
 
 /* -------------------------- ERRORES GENERALES -------------------------- */
 
-//Cualquier ruta /api que no exista
 app.use('/api', (req, res) => {
     responderError(res, 404, 'Ruta no encontrada');
 });
 
-//JSON mal formado, cuerpo demasiado grande u otros errores
 app.use((err, req, res, next) => {
     if (err.type === 'entity.parse.failed') {
         return responderError(res, 400, 'El JSON enviado no es válido.');
@@ -326,7 +309,6 @@ app.use((err, req, res, next) => {
     responderError(res, 500, 'Error interno del servidor');
 });
 
-//Iniciar servidor
 app.listen(3000, () => {
     console.log('Servidor Corriendo en http://localhost:3000');
 });

@@ -1,31 +1,10 @@
-/* =====================================================================
-   api.js - Capa de acceso a datos de Aquafy
 
-   Todas las páginas piden datos con peticion(metodo, ruta, cuerpo).
-   - Con CONFIG_API.usarSimulada = true  -> responde un "servidor falso"
-     guardado en localStorage (sirve para desarrollar sin backend).
-   - Con CONFIG_API.usarSimulada = false -> hace fetch() a la API real.
-
-   Backend real: carpeta /backend (Express). Respuestas al estilo de clase:
-     listas / altas / cambios -> { "mensaje": "...", "datos": ... }
-     errores                  -> { "mensaje": "...", "campo": "usuario" (opcional) }
-
-     GET    /api/favoritos       200  lista de canciones favoritas
-     POST   /api/favoritos       201  agrega { id }  | 400 | 404 | 409
-     DELETE /api/favoritos/:id   200  | 404
-     GET    /api/canciones       200  | GET /api/canciones/:id  200 | 404
-     POST   /api/canciones       201  | 400
-     PUT    /api/canciones/:id   200  | 400 | 404
-     DELETE /api/canciones/:id   200  | 404
-     GET    /api/perfil          200
-     PUT    /api/perfil          200  | 400 | 409
-   ===================================================================== */
 'use strict';
 
 const CONFIG_API = {
-    usarSimulada: false,  // false = servidor real (backend) | true = datos simulados en el navegador
+    usarSimulada: false, 
     base: '/api',
-    latenciaMs: 400,      // retraso artificial del modo simulado
+    latenciaMs: 400,    
 };
 
 class ErrorApi extends Error {
@@ -87,14 +66,12 @@ async function peticionReal(metodo, ruta, cuerpo) {
         );
     }
 
-    // El backend responde { mensaje, datos }; las páginas solo necesitan "datos"
     if (datos && typeof datos === 'object' && 'datos' in datos) return datos.datos;
-    // Respuestas sin "datos" (por ejemplo, un DELETE que solo trae "mensaje")
     if (datos && Object.keys(datos).length === 1 && 'mensaje' in datos) return null;
     return datos;
 }
 
-/* ------------------- API simulada (localStorage) -------------------- */
+/* ------------------- API -------------------- */
 
 const CLAVE_BD = 'aquafy_bd';
 const USUARIOS_RESERVADOS = ['admin', 'aquafy', 'root'];
@@ -132,7 +109,7 @@ function leerBD() {
         const guardada = localStorage.getItem(CLAVE_BD);
         if (guardada) return JSON.parse(guardada);
     } catch {
-        // si el dato está corrupto, se reinicia abajo
+
     }
     const inicial = crearBDInicial();
     guardarBD(inicial);

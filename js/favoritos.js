@@ -1,9 +1,4 @@
-/* =====================================================================
-   favoritos.js - Funcionalidad de la página "Canciones favoritas"
-- Leer favoritas (GET), quitar (DELETE) y deshacer (POST)
-- Ordenar la lista, resumen dinámico y reproductor simulado
-   Requiere js/api.js
-   ===================================================================== */
+
 'use strict';
 
 /* ------------------------------ Estado ------------------------------ */
@@ -218,7 +213,7 @@ async function quitarFavorita(id, fila, boton) {
             mostrarToast(err.message, { tipo: 'error' });
             return;
         }
-        yaNoExistia = true; // otro dispositivo ya la había quitado
+        yaNoExistia = true;
     }
 
     fila.classList.add('saliendo');
@@ -252,7 +247,7 @@ async function deshacerQuitar(cancion) {
     }
 }
 
-/* ---------------------- Reproductor (simulado) ----------------------- */
+/* ---------------------- Reproductor ----------------------- */
 
 const cancionActual = () => estado.favoritas.find((c) => c.id === estado.actualId) || null;
 
@@ -347,7 +342,6 @@ function cambiarCancion(direccion) {
 }
 
 function irAnterior() {
-    // Como en Spotify: si ya avanzó más de 3 s, reinicia la canción actual
     if (estado.actualId !== null && estado.segundos > 3) {
         estado.segundos = 0;
         return actualizarReproductor();
